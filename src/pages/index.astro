@@ -4,23 +4,43 @@ import Layout from '../layouts/Layout.astro';
 const heritageItems = [
 	{
 		number: '01',
-		title: 'Arte rituale',
-		text: 'Bronzi, lacche, sete e oggetti cerimoniali rivelano una cultura visiva complessa, fatta di materia, gesto e memoria.',
+		kicker: 'Oggetto',
+		title: 'Campana bronzea Chunyu',
+		image: '/article-bronze-bell.webp',
+		alt: 'Campana bronzea Chunyu del periodo degli Stati Combattenti, fotografata su fondo neutro',
+		source: 'Foto reale: The Met Open Access',
+		sourceUrl: 'https://www.metmuseum.org/art/collection/search/61319',
+		text: 'Un oggetto sonoro e rituale per introdurre la cultura del bronzo nel mondo degli Stati Combattenti.',
 	},
 	{
 		number: '02',
-		title: 'Spiritualità',
-		text: 'Il mondo Chu custodisce pratiche rituali, dialoghi con gli antenati e una relazione intensa con paesaggio, spiriti e natura.',
+		kicker: 'Arte',
+		title: 'Coppa alata in lacca',
+		image: '/article-lacquer-cup.webp',
+		alt: 'Coppa alata in lacca marrone e rossa del periodo degli Stati Combattenti',
+		source: 'Foto reale: The Met Open Access',
+		sourceUrl: 'https://www.metmuseum.org/art/collection/search/44788',
+		text: 'Una forma raffinata per raccontare il gusto della lacca, delle superfici lucide e dei motivi geometrici.',
 	},
 	{
 		number: '03',
-		title: 'Simboli',
-		text: 'Draghi, fenici, nuvole, acqua e motivi fluenti formano un linguaggio simbolico in cui estetica e cosmologia si incontrano.',
+		kicker: 'Bronzo',
+		title: 'Vaso da vino Bianhu',
+		image: '/article-bronze-bianhu.webp',
+		alt: 'Vaso da vino bronzeo Bianhu del periodo degli Stati Combattenti su fondo chiaro',
+		source: 'Foto reale: The Met Open Access',
+		sourceUrl: 'https://www.metmuseum.org/art/collection/search/36444',
+		text: 'Una forma bronzea essenziale per parlare di banchetto, prestigio, ritualità e tecniche decorative.',
 	},
 	{
 		number: '04',
-		title: 'Patrimonio',
-		text: 'Chu Culture nasce per rendere accessibile questa eredità con uno sguardo internazionale, chiaro e culturalmente rispettoso.',
+		kicker: 'Rituale',
+		title: 'Recipiente Dui',
+		image: '/article-bronze-dui.webp',
+		alt: 'Recipiente bronzeo Dui del periodo degli Stati Combattenti con decorazione incisa',
+		source: 'Foto reale: The Met Open Access',
+		sourceUrl: 'https://www.metmuseum.org/art/collection/search/73175',
+		text: 'Un recipiente cerimoniale per avvicinare il lettore a oggetti, forme e gesti del mondo rituale antico.',
 	},
 ];
 ---
@@ -95,6 +115,23 @@ const heritageItems = [
 						restituire precisione, profondità e atmosfera.
 					</p>
 				</div>
+				<figure class="intro-map">
+					<img
+						src="/chu-state-map-260bce.jpg"
+						alt="Mappa storica del regno di Chu nel periodo degli Stati Combattenti, circa 260 avanti Cristo"
+						loading="lazy"
+					/>
+					<figcaption>
+						<span>Mappa del regno di Chu, circa 260 a.C.</span>
+						<a
+							href="https://commons.wikimedia.org/wiki/File:ZH-%E6%A5%9A%E5%9B%BD%E5%9C%B0%E5%9B%BE260BCE.jpg"
+							target="_blank"
+							rel="noreferrer"
+						>
+							Fonte: Wikimedia Commons, Philg88, CC BY-SA 3.0 / GFDL
+						</a>
+					</figcaption>
+				</figure>
 			</div>
 		</section>
 
@@ -127,15 +164,24 @@ const heritageItems = [
 
 		<section id="patrimonio" class="section heritage-section">
 			<div class="section-heading">
-				<p class="eyebrow">Arte, simboli, eredità</p>
-				<h2>Un patrimonio di forme visibili e invisibili</h2>
+				<p class="eyebrow">Percorsi visivi</p>
+				<h2>Ogni articolo parte da un’immagine, un oggetto, un simbolo</h2>
 			</div>
 			<div class="heritage-grid">
 				{heritageItems.map((item) => (
 					<article class="heritage-card">
-						<span>{item.number}</span>
-						<h3>{item.title}</h3>
-						<p>{item.text}</p>
+						<img src={item.image} alt={item.alt} loading="lazy" />
+						<div class="heritage-card-content">
+							<div class="card-meta">
+								<span>{item.number}</span>
+								<p>{item.kicker}</p>
+							</div>
+							<h3>{item.title}</h3>
+							<p>{item.text}</p>
+							<a class="image-source" href={item.sourceUrl} target="_blank" rel="noreferrer">
+								{item.source}
+							</a>
+						</div>
 					</article>
 				))}
 			</div>
@@ -457,6 +503,47 @@ const heritageItems = [
 		margin-top: 22px;
 	}
 
+	.intro-map {
+		grid-column: 1 / -1;
+		overflow: hidden;
+		margin: clamp(8px, 2vw, 18px) 0 0;
+		border: 1px solid rgba(101, 72, 44, 0.2);
+		background: rgba(255, 248, 235, 0.62);
+		box-shadow: 0 22px 58px rgba(43, 25, 16, 0.1);
+	}
+
+	.intro-map img {
+		display: block;
+		width: 100%;
+		max-height: 720px;
+		object-fit: contain;
+		background: #efe4d2;
+	}
+
+	.intro-map figcaption {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 18px;
+		padding: 16px 18px;
+		border-top: 1px solid rgba(101, 72, 44, 0.16);
+		color: var(--bronze);
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.11em;
+		line-height: 1.45;
+		text-transform: uppercase;
+	}
+
+	.intro-map a {
+		text-align: right;
+		text-decoration: none;
+	}
+
+	.intro-map a:hover {
+		color: var(--lacquer);
+	}
+
 	.qu-section {
 		background: #1f100d;
 		color: #f4dfb0;
@@ -501,18 +588,67 @@ const heritageItems = [
 	}
 
 	.heritage-card {
-		min-height: 330px;
+		display: flex;
+		min-height: 430px;
+		overflow: hidden;
+		flex-direction: column;
 		border: 1px solid var(--line);
 		background: rgba(255, 248, 235, 0.56);
-		padding: clamp(24px, 3vw, 34px);
 	}
 
-	.heritage-card span {
-		display: block;
-		margin-bottom: 58px;
+	.heritage-card img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		background: #1f100d;
+	}
+
+	.heritage-card-content {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		padding: clamp(22px, 2.8vw, 30px);
+	}
+
+	.card-meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px;
+		margin-bottom: 32px;
+	}
+
+	.card-meta span,
+	.card-meta p {
+		margin: 0;
 		color: var(--bronze);
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+	}
+
+	.card-meta span {
 		font-family: Georgia, "Times New Roman", serif;
 		font-size: 0.95rem;
+		font-weight: 500;
+	}
+
+	.image-source {
+		display: inline-flex;
+		width: fit-content;
+		margin-top: auto;
+		padding-top: 18px;
+		color: var(--bronze);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	.image-source:hover {
+		color: var(--lacquer-deep);
 	}
 
 	h3 {
@@ -606,7 +742,7 @@ const heritageItems = [
 		}
 
 		.heritage-card {
-			min-height: 280px;
+			min-height: 0;
 		}
 	}
 
@@ -682,12 +818,26 @@ const heritageItems = [
 			grid-template-columns: 1fr;
 		}
 
+		.intro-map figcaption {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.intro-map a {
+			text-align: left;
+		}
+
 		.heritage-grid {
 			grid-template-columns: 1fr;
 		}
 
 		.heritage-card {
 			min-height: 0;
+		}
+
+		.heritage-card img {
+			aspect-ratio: 16 / 9;
 		}
 
 		.form-row {
@@ -768,12 +918,12 @@ const heritageItems = [
 			letter-spacing: 0.14em;
 		}
 
-		.heritage-card {
+		.heritage-card-content {
 			padding: 22px;
 		}
 
-		.heritage-card span {
-			margin-bottom: 34px;
+		.card-meta {
+			margin-bottom: 26px;
 		}
 	}
 
